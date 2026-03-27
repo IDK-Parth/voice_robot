@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "ts": "2026-03-28T03:56:47",
+    "raw": "I am sorry please go to room 301",
+    "normalized": "am sorry room 301",
+    "matched": null,
+    "score": 0.0,
+    "success": false,
+    "path": []
+  },
+  {
+    "ts": "2026-03-28T04:01:51",
+    "raw": "please go to room 301",
+    "normalized": "room 301",
+    "matched": "room_301",
+    "score": 1.0,
+    "success": true,
+    "path": [
+      "medical_station",
+      "room_301"
+    ]
+  }
+]

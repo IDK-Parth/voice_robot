@@ -1,9 +1,10 @@
-# ─────────────────────────────────────────────
-#  config.py  –  all tuneable constants
-# ─────────────────────────────────────────────
+from pathlib import Path
+
+# Get the project root (parent of src/)
+PROJECT_ROOT = Path(__file__).parent.parent
 
 # ── Matching strategy ─────────────────────────
-# "fuzzy"     → RapidFuzz alias map  (no ML, ~50 KB)
+# "fuzzy"  → RapidFuzz alias map (no ML, ~50 KB)
 # "embedding" → sentence-transformers cosine sim (~80 MB)
 MATCH_MODE: str = "fuzzy"
 
@@ -19,7 +20,7 @@ STT_PHRASE_LIMIT: int = 6   # max seconds per utterance
 TTS_RATE: int = 155          # words per minute for pyttsx3
 
 # ── STT backend ───────────────────────────────
-# "moonshine"  → uses Moonshine (pip install moonshine-onnx)
+# "moonshine"  → uses Moonshine (pip install moonshine-voice)
 # "google"     → Google STT via speech_recognition (needs internet)
 # "vosk"       → Vosk offline  (needs model folder in models/vosk/)
 STT_BACKEND: str = "moonshine"
@@ -32,8 +33,9 @@ USE_ROS2: bool = False
 ROS2_TOPIC: str = "/voice_nav_goal"
 
 # ── Logging ───────────────────────────────────
-LOG_FILE: str  = "logs/commands.json"
-ERR_FILE: str  = "logs/errors.log"
+# Uses absolute paths so logs work regardless of where you run main.py from
+LOG_FILE: str = str(PROJECT_ROOT / "logs" / "commands.json")
+ERR_FILE: str = str(PROJECT_ROOT / "logs" / "errors.log")
 
 # ── Home / hub ────────────────────────────────
 HOME_LOCATION: str = "medical_station"
